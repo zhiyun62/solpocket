@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolPocket — Your 1-minute Solana companion</title>
+<meta name="description" content="Prices, watchlist, savings plan, price alerts and a read-only wallet peek for everyday Solana users. Data by Coingecko API.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="hero">
+ <div class="brand"><span class="logo">◉</span> SolPocket</div>
+ <h1>Solana, in one minute a day.</h1>
+ <p>Prices you can read, a savings plan you can stick to, alerts that tap your shoulder — no jargon, no wallet connection.</p>
+ <div class="badge" id="dataBadge">Loading prices…</div>
+</header>
+<main>
+<section class="card" id="today">
+ <h2>☀️ Today at a glance</h2>
+ <p id="glance" class="glance">Fetching the Solana market…</p>
+ <div class="row"><input id="search" type="search" placeholder="Search a coin… e.g. SOL, JUP, BONK" aria-label="Search coins">
+ <button id="refresh">Refresh</button></div>
+ <div id="coins" class="coins"></div>
+ <p class="fine">Tap ☆ to keep a coin in your pocket list. Data by Coingecko API.</p>
+</section>
+
+<section class="card">
+ <h2>⭐ My pocket list</h2>
+ <div id="watchlist" class="coins"><p class="fine">Nothing saved yet — star a coin above.</p></div>
+</section>
+
+<section class="card">
+ <h2>🐷 Save a little, often</h2>
+ <p class="fine">A plain-English savings (DCA) planner. It assumes today's price stays flat — a planning sketch, not a prediction or financial advice.</p>
+ <label>Coin <select id="dcaCoin"></select></label>
+ <label>I can set aside (USD) <input id="dcaAmount" type="number" value="25" min="1"></label>
+ <label>Every <select id="dcaFreq"><option value="52">week</option><option value="26">2 weeks</option><option value="12">month</option></select></label>
+ <label>For (months) <input id="dcaMonths" type="number" value="12" min="1" max="120"></label>
+ <div id="dcaOut" class="result"></div>
+</section>
+
+<section class="card">
+ <h2>🔔 Price tap-on-the-shoulder</h2>
+ <p class="fine">Set a target. SolPocket checks it against the latest prices whenever you open or refresh — alerts live only in this browser.</p>
+ <div class="row wrap"><select id="alertCoin"></select>
+ <select id="alertDir"><option value="above">rises above</option><option value="below">falls below</option></select>
+ <input id="alertPrice" type="number" step="any" placeholder="USD price">
+ <button id="addAlert">Add alert</button></div>
+ <div id="alerts"></div>
+</section>
+
+<section class="card">
+ <h2>👛 Peek at any wallet</h2>
+ <p class="fine">Paste any Solana address to see its SOL and token balances. Read-only via public RPC — we never connect, sign, or ask for keys.</p>
+ <div class="row"><input id="wallet" placeholder="Solana wallet address…" aria-label="Solana wallet address"><button id="peek">Peek</button></div>
+ <div id="walletOut" class="result"></div>
+</section>
+
+<section class="card">
+ <h2>💌 Share today's card</h2>
+ <p class="fine">Turn today's glance into a picture you can send to a friend.</p>
+ <canvas id="shareCanvas" width="1080" height="1080"></canvas>
+ <div class="row"><button id="makeCard">Make my card</button><button id="downloadCard">Download PNG</button><button id="copyCard">Copy caption</button></div>
+ <p id="shareMsg" class="fine"></p>
+</section>
+
+<section class="card small">
+ <h2>⚙️ Optional demo key</h2>
+ <p class="fine">Hit rate limits? Paste your own free Coingecko demo key — it stays in this browser's local storage and is never sent anywhere except Coingecko.</p>
+ <div class="row"><input id="demoKey" type="password" placeholder="x-cg-demo-api-key (optional)"><button id="saveKey">Save</button></div>
+</section>
+</main>
+<footer>SolPocket · Built for CoinGecko × Superteam Long Tail (Consumer Apps) · Data by Coingecko API · Solana balances via public mainnet RPC, read-only · Not financial advice. AI tools assisted development; all logic is in this repo.</footer>
+<script src="app.js"></script>
+</body></html>

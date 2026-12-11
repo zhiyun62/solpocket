@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#fff7e6,#ffeef7 45%,#e8f6ff);color:#221c35}
+.hero{padding:34px 20px 18px;text-align:center;max-width:760px;margin:auto}
+.brand{font-weight:900;font-size:22px;color:#7c3aed}.logo{color:#f59e0b}
+h1{font-size:clamp(30px,7vw,46px);margin:10px 0 6px;line-height:1.05}
+.hero p{color:#5b5470;font-size:17px}
+.badge{display:inline-block;background:#221c35;color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+main{max-width:760px;margin:auto;padding:8px 14px 30px;display:grid;gap:16px}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 28px rgba(80,50,160,.12)}
+.card h2{margin:0 0 10px;font-size:21px}.glance{font-size:17px;line-height:1.5;background:#fff7e6;border-radius:14px;padding:12px}
+.row{display:flex;gap:8px}.wrap{flex-wrap:wrap}
+input,select{flex:1;min-width:0;padding:12px;border:2px solid #e7e2f5;border-radius:14px;font-size:16px;background:#fff}
+button{background:#7c3aed;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+button:active{transform:scale(.98)}
+.coins{display:grid;gap:10px;margin-top:12px}
+.coin{display:flex;align-items:center;gap:12px;background:#faf9ff;border-radius:16px;padding:12px}
+.coin img{width:36px;height:36px;border-radius:50%}
+.coin .nm{flex:1;min-width:0}.coin .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coin .sym{color:#8a84a3;font-size:13px;text-transform:uppercase}
+.coin .pr{text-align:right}.coin .pr b{font-size:17px}
+.up{color:#059669;font-weight:800}.down{color:#dc2626;font-weight:800}
+.star{background:none;color:#f59e0b;font-size:24px;padding:4px 8px}
+label{display:grid;gap:6px;margin:10px 0;font-weight:700;color:#443d5e}
+.result{margin-top:12px;background:#f2fbf6;border-radius:14px;padding:14px;line-height:1.55}
+.result:empty{display:none}
+.alert{display:flex;justify-content:space-between;gap:8px;background:#fff7e6;border-radius:14px;padding:12px;margin-top:10px}
+.alert.hit{background:#ffe4e6;font-weight:800}
+.alert button{background:#fff;color:#dc2626;padding:4px 10px}
+.fine{color:#6f6890;font-size:14px;line-height:1.5}
+canvas{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:18px;background:#221c35}
+footer{text-align:center;color:#6f6890;font-size:13px;padding:20px;line-height:1.6;max-width:760px;margin:auto}
+@media(min-width:700px){.coins{grid-template-columns:1fr 1fr}}
